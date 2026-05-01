@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-Care Medical Services</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --teal-dark: #085041;
+    --teal-mid: #0F6E56;
+    --teal-accent: #1D9E75;
+    --teal-light: #5DCAA5;
+    --teal-pale: #E1F5EE;
+    --cream: #FAF8F4;
+    --warm-white: #FFFFFF;
+    --text-dark: #1a1a1a;
+    --text-mid: #444;
+    --text-muted: #777;
+    --gold: #C8922A;
+    --gold-light: #F5D78E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(8, 80, 65, 0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span {
+    color: var(--teal-light);
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--teal-light); }
+
+  .nav-cta {
+    background: var(--teal-light);
+    color: var(--teal-dark) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    font-weight: 600 !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover {
+    background: #fff !important;
+    color: var(--teal-dark) !important;
+    transform: translateY(-1px);
+  }
+
+  /* HERO */
+  #home {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 4rem 4rem;
+    background: linear-gradient(135deg, var(--teal-dark) 0%, #0a6350 55%, #0d7a64 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #home::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: rgba(93, 202, 165, 0.08);
+    pointer-events: none;
+  }
+
+  #home::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; left: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(93, 202, 165, 0.05);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(93, 202, 165, 0.15);
+    border: 1px solid rgba(93, 202, 165, 0.3);
+    color: var(--teal-light);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 4vw, 4.2rem);
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--teal-light);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+
+  .btn-ghost {
+    display: inline-block;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: #fff; border-color: #fff; }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-card-stack {
+    position: relative;
+    width: 340px;
+    height: 400px;
+  }
+
+  .stat-card {
+    position: absolute;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    color: #fff;
+    backdrop-filter: blur(8px);
+  }
+
+  .stat-card.main {
+    top: 0; left: 0; right: 0;
+    padding: 2rem;
+  }
+
+  .stat-card.main .icon {
+    width: 52px; height: 52px;
+    background: var(--teal-accent);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .stat-card.main h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-card.main p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  .stat-card.small {
+    bottom: 70px; left: 20px;
+    padding: 1rem 1.25rem;
+    min-width: 140px;
+  }
+
+  .stat-card.small .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--teal-light);
+  }
+
+  .stat-card.small .lbl {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.55);
+    margin-top: 0.2rem;
+  }
+
+  .stat-card.tag {
+    bottom: 30px; right: 10px;
+    padding: 0.75rem 1.25rem;
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+
+  /* SERVICES */
+  #services {
+    padding: 6rem 4rem;
+    background: var(--cream);
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal-accent);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: #fff;
+    border: 1px solid #e8e5de;
+    border-radius: 20px;
+    padding: 2rem;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal-accent), var(--teal-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(15, 110, 86, 0.1);
+    border-color: var(--teal-light);
+  }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--teal-pale);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .service-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .service-card p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ABOUT */
+  #about {
+    padding: 6rem 4rem;
+    background: var(--teal-dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-content .section-label { color: var(--teal-light); }
+  .about-content .section-title { color: #fff; }
+  .about-content .section-sub { color: rgba(255,255,255,0.6); max-width: 100%; }
+
+  .about-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .pillar {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1.25rem;
+  }
+
+  .pillar-icon {
+    font-size: 1.3rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .pillar h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.3rem;
+  }
+
+  .pillar p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  .about-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .about-quote {
+    background: rgba(255,255,255,0.06);
+    border-left: 3px solid var(--teal-light);
+    border-radius: 0 16px 16px 0;
+    padding: 1.75rem 2rem;
+  }
+
+  .about-quote p {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+  }
+
+  .about-quote span {
+    font-size: 0.8rem;
+    color: var(--teal-light);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .about-stat {
+    background: rgba(93, 202, 165, 0.1);
+    border: 1px solid rgba(93, 202, 165, 0.2);
+    border-radius: 16px;
+    padding: 1.25rem;
+    text-align: center;
+  }
+
+  .about-stat .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--teal-light);
+  }
+
+  .about-stat .lbl {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.2rem;
+    line-height: 1.3;
+  }
+
+  /* CONTACT */
+  #contact {
+    padding: 6rem 4rem;
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info .section-title { margin-bottom: 0.75rem; }
+  .contact-info .section-sub { margin-bottom: 2.5rem; }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: #fff;
+    border: 1px solid #e8e5de;
+    border-radius: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .contact-item:hover { border-color: var(--teal-light); }
+
+  .contact-item-icon {
+    width: 42px; height: 42px;
+    background: var(--teal-pale);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-item-text .label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .contact-item-text .value {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .contact-item-text a {
+    color: var(--teal-mid);
+    text-decoration: none;
+  }
+  .contact-item-text a:hover { text-decoration: underline; }
+
+  .contact-form-wrap {
+    background: #fff;
+    border: 1px solid #e8e5de;
+    border-radius: 24px;
+    padding: 2.5rem;
+  }
+
+  .contact-form-wrap h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+  }
+
+  .contact-form-wrap p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--teal-accent); }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--teal-dark);
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    padding: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+  .submit-btn:hover { background: var(--teal-mid); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: #0d0d0d;
+    color: rgba(255,255,255,0.45);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+  }
+
+  footer .footer-logo span { color: var(--teal-light); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1.25rem; }
+    #home { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; }
+    .hero-visual { display: none; }
+    #services { padding: 4rem 1.5rem; }
+    #about { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 2rem; }
+    #contact { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 2rem; }
+    footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">K<span>-Care</span></div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-badge">Mombasa, Kenya &mdash; Est. 2025</div>
+    <h1 class="hero-title">
+      Healthcare with a<br><em>human touch.</em>
+    </h1>
+    <p class="hero-sub">
+      K-Care Medical Services provides compassionate, professional healthcare for individuals and families across Mombasa and beyond.
+    </p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Our Services</a>
+      <a href="#contact" class="btn-ghost">Get in touch &rarr;</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-stack">
+      <div class="stat-card main">
+        <div class="icon">🩺</div>
+        <h3>Trusted Medical Care</h3>
+        <p>From consultations to home-based care, we're with you every step of the way.</p>
+      </div>
+      <div class="stat-card small">
+        <div class="num">8+</div>
+        <div class="lbl">Services offered</div>
+      </div>
+      <div class="stat-card tag">
+        <span class="dot"></span>
+        <span>Accepting patients now</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Our Medical Services</h2>
+  <p class="section-sub">We offer a wide range of healthcare services designed to meet you where you are, with the expertise and care you deserve.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🩺</div>
+      <h3>Consultations</h3>
+      <p>Professional medical consultations with experienced clinicians for any health concern, big or small.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💉</div>
+      <h3>Travelers Vaccination</h3>
+      <p>Yellow Fever vaccines and internationally recognized certificates for safe travels anywhere in the world.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔬</div>
+      <h3>Minor Surgery</h3>
+      <p>Safe, efficient minor surgical procedures carried out by skilled professionals in a clean, sterile environment.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌸</div>
+      <h3>Family Planning &amp; Reproductive Health</h3>
+      <p>Confidential, respectful guidance and services to support your reproductive health decisions.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">❤️</div>
+      <h3>Chronic Disease Management</h3>
+      <p>Ongoing care and management for conditions like Hypertension and Diabetes to keep you living well.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>Home Based Care</h3>
+      <p>We come to you. Professional healthcare delivered in the comfort and safety of your own home.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🩹</div>
+      <h3>Wound Dressing</h3>
+      <p>Expert wound care and dressing services to ensure proper healing and prevent complications.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-content">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">About K-Care Medical Services</h2>
+    <p class="section-sub">
+      We are a dedicated team of experienced healthcare professionals committed to making quality medical care accessible, compassionate, and personalized for every patient we serve.
+    </p>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">🤝</div>
+        <h4>Compassionate</h4>
+        <p>Every patient is treated with dignity and genuine care.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">✅</div>
+        <h4>Qualified</h4>
+        <p>Experienced professionals you can fully trust.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🔒</div>
+        <h4>Confidential</h4>
+        <p>Your health information stays private, always.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">📍</div>
+        <h4>Local</h4>
+        <p>Rooted in Mombasa, serving our community.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-visual">
+    <div class="about-quote">
+      <p>"Dedicated to providing compassionate and high-quality healthcare — with personalized care for your health and well-being."</p>
+      <span>K-Care Medical Services</span>
+    </div>
+    <div class="about-stats">
+      <div class="about-stat">
+        <div class="num">8+</div>
+        <div class="lbl">Services available</div>
+      </div>
+      <div class="about-stat">
+        <div class="num">24/7</div>
+        <div class="lbl">Patient support</div>
+      </div>
+      <div class="about-stat">
+        <div class="num">100%</div>
+        <div class="lbl">Committed care</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <div class="section-label">Reach Us</div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">We're here to help. Reach out by phone, email, or visit us in Mombasa.</p>
+
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div class="contact-item-text">
+          <div class="label">Phone</div>
+          <div class="value"><a href="tel:0737388522">0737 388 522</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div class="contact-item-text">
+          <div class="label">Email</div>
+          <div class="value"><a href="mailto:info@kcaremedical.com">info@kcaremedical.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-text">
+          <div class="label">Address</div>
+          <div class="value">2043 NVS Road, Mombasa, Kenya</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">💚</div>
+        <div class="contact-item-text">
+          <div class="label">M-Pesa Till Number</div>
+          <div class="value">5260437</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form-wrap">
+    <h3>Send Us a Message</h3>
+    <p>Fill in the form and our team will get back to you as soon as possible.</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="Jane">
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Doe">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="+254 7XX XXX XXX">
+    </div>
+    <div class="form-group">
+      <label>Service of Interest</label>
+      <select>
+        <option value="">Select a service...</option>
+        <option>Consultation</option>
+        <option>Travelers Vaccination</option>
+        <option>Minor Surgery</option>
+        <option>Family Planning &amp; Reproductive Health</option>
+        <option>Chronic Disease Management</option>
+        <option>Home Based Care</option>
+        <option>Wound Dressing</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea placeholder="How can we help you?"></textarea>
+    </div>
+    <button class="submit-btn" onclick="this.textContent='Message Sent ✓'; this.style.background='#1D9E75'; setTimeout(()=>{this.textContent='Send Message'; this.style.background='';}, 3000)">Send Message</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">K<span>-Care</span> Medical Services</div>
+  <div>&copy; 2025 K-Care Medical Services. All rights reserved.</div>
+  <div>2043 NVS Road, Mombasa, Kenya</div>
+</footer>
+
+</body>
+</html>
